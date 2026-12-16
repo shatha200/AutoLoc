@@ -3,10 +3,7 @@ package tn.esprit.autolocapi.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import tn.esprit.autolocapi.domain.Equipement;
-import tn.esprit.autolocapi.domain.Maintenance;
-import tn.esprit.autolocapi.domain.StatutVehicule;
-import tn.esprit.autolocapi.domain.Vehicule;
+import tn.esprit.autolocapi.domain.*;
 import tn.esprit.autolocapi.dto.VehiculeDTO;
 import tn.esprit.autolocapi.exception.ResourceNotFoundException;
 import tn.esprit.autolocapi.mapper.VehiculeMapper;
@@ -151,7 +148,13 @@ public class VehiculeServiceImpl implements IVehiculeService {
     // =========================================================================
     // Méthodes utilitaires privées
     // =========================================================================
-
+    @Override
+    public List<VehiculeDTO> findDisponibles(String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin) {
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin est antérieure à la date de début");
+        }
+        return vehiculeMapper.toDtoList(vehiculeRepository.findVehiculesDisponibles(ville, categorie, dateDebut, dateFin));
+    }
     private void verifier(VehiculeDTO vehiculeDTO) {
         if (vehiculeDTO.getTarifJournalier() != null && vehiculeDTO.getTarifJournalier().signum() < 0) {
             throw new IllegalArgumentException("Le tarif journalier ne peut pas être négatif");

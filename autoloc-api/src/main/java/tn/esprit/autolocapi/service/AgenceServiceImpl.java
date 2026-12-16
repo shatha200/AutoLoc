@@ -4,10 +4,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.dto.AgenceDTO;
+import tn.esprit.autolocapi.dto.ChiffreAffairesAgenceDTO;
 import tn.esprit.autolocapi.exception.ResourceNotFoundException;
 import tn.esprit.autolocapi.mapper.AgenceMapper;
 import tn.esprit.autolocapi.repository.IAgenceRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -59,7 +61,15 @@ public class AgenceServiceImpl implements IAgenceService {
         }
         agenceRepository.deleteById(id);
     }
+    @Override
+    public List<AgenceDTO> findAgencesAvecContratSuperieurA(BigDecimal montant) {
+        return agenceMapper.toDtoList(agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant));
+    }
 
+    @Override
+    public List<ChiffreAffairesAgenceDTO> chiffreAffairesParAgence() {
+        return agenceRepository.chiffreAffairesParAgence();
+    }
     private void verifier(AgenceDTO agenceDTO) {
         if (agenceDTO.getNom() == null || agenceDTO.getNom().isBlank()) {
             throw new IllegalArgumentException("Le nom de l'agence est obligatoire");

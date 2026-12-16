@@ -1,7 +1,9 @@
 package tn.esprit.autolocapi.service;
 
+import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.dto.VehiculeDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -10,7 +12,7 @@ public interface IVehiculeService {
     List<VehiculeDTO> findAll();
     VehiculeDTO update(Long id, VehiculeDTO vehiculeDTO);
     void deleteById(Long id);
-
+    List<VehiculeDTO> findDisponibles(String ville, CategorieVehicule categorie, LocalDate dateDebut, LocalDate dateFin);
     // --- Services d'affectation ---
 
     /** Ajoute un équipement à la liste des équipements d'un véhicule */

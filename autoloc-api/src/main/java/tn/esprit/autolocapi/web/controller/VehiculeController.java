@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,9 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.dto.VehiculeDTO;
 import tn.esprit.autolocapi.service.IVehiculeService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -105,6 +108,15 @@ public class VehiculeController {
             @Parameter(description = "Description de la maintenance") @RequestParam String description,
             @Parameter(description = "Immatriculation du véhicule") @RequestParam String immatriculation) {
         return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
+    }
+    @Operation(summary = "B1 - Véhicules disponibles (ville, catégorie, période)")
+    @GetMapping("/disponibles")
+    public List<VehiculeDTO> disponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return vehiculeService.findDisponibles(ville, categorie, dateDebut, dateFin);
     }
 }
 

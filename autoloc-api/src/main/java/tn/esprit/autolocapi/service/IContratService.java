@@ -11,6 +11,8 @@ public interface IContratService {
     List<ContratDTO> findAll();
     ContratDTO update(Long id, ContratDTO contratDTO);
     void deleteById(Long id);
+    List<ContratDTO> findByClient(String nom, String prenom);
+    List<ContratDTO> findContratsArrivantAEcheance(int heures);
 
     // --- Services d'affectation ---
 

@@ -13,6 +13,7 @@ import tn.esprit.autolocapi.repository.IReservationRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
@@ -128,7 +129,21 @@ public class ContratServiceImpl implements IContratService {
     // =========================================================================
     // Méthodes utilitaires privées
     // =========================================================================
+    @Override
+    public List<ContratDTO> findByClient(String nom, String prenom) {
+        return contratMapper.toDtoList(contratRepository
+                .findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(nom, prenom));
+    }
 
+    @Override
+    public List<ContratDTO> findContratsArrivantAEcheance(int heures) {
+        if (heures <= 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être strictement positif");
+        }
+        LocalDate aujourdHui = LocalDate.now();
+        LocalDate limite = LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratMapper.toDtoList(contratRepository.findContratsArrivantAEcheance(aujourdHui, limite));
+    }
     private void verifier(ContratDTO contratDTO) {
         if (contratDTO.getMontantTotal() != null && contratDTO.getMontantTotal().signum() < 0) {
             throw new IllegalArgumentException("Le montant total ne peut pas être négatif");

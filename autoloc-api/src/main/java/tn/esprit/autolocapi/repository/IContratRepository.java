@@ -23,4 +23,6 @@ public interface IContratRepository extends JpaRepository<Contrat, Long> {
             "WHERE c.valide = true AND r.dateFin BETWEEN :debut AND :fin")
     List<Contrat> findContratsArrivantAEcheance(@Param("debut") LocalDate debut,
                                                 @Param("fin") LocalDate fin);
+    // A1 - keyword : contrats d'un client (nom + prénom)
+    List<Contrat> findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(String nom, String prenom);
 }

@@ -101,5 +101,17 @@ public class ContratController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
+
+    @Operation(summary = "A1 - Contrats d'un client (nom + prénom)")
+    @GetMapping("/client")
+    public List<ContratDTO> findByClient(@RequestParam String nom, @RequestParam String prenom) {
+        return contratService.findByClient(nom, prenom);
+    }
+
+    @Operation(summary = "B3 - Contrats arrivant à échéance sous N heures")
+    @GetMapping("/echeance")
+    public List<ContratDTO> findEcheance(@RequestParam int heures) {
+        return contratService.findContratsArrivantAEcheance(heures);
+    }
 }
 

@@ -18,8 +18,11 @@ import tn.esprit.autolocapi.repository.IReservationRepository;
 import tn.esprit.autolocapi.repository.IVehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
+import tn.esprit.autolocapi.dto.ClientTopReservationsDTO;
 
 @Service
 @RequiredArgsConstructor
@@ -176,7 +179,20 @@ public class ReservationServiceImpl implements IReservationService {
     // =========================================================================
     // Méthodes utilitaires privées
     // =========================================================================
+    @Override
+    public List<ReservationDTO> findByClientAndVehiculeAndDateFinBetween(Long idClient, Long idVehicule,
+                                                                         LocalDate debut, LocalDate fin) {
+        if (fin.isBefore(debut)) {
+            throw new IllegalArgumentException("La date de fin est antérieure à la date de début");
+        }
+        return reservationMapper.toDtoList(reservationRepository
+                .findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(idClient, idVehicule, debut, fin));
+    }
 
+    @Override
+    public List<ClientTopReservationsDTO> findTop5ClientsParReservations() {
+        return reservationRepository.findTopClients(PageRequest.of(0, 5));
+    }
     private void verifier(ReservationDTO reservationDTO) {
         if (reservationDTO.getDateDebut() != null && reservationDTO.getDateFin() != null
                 && reservationDTO.getDateFin().isBefore(reservationDTO.getDateDebut())) {

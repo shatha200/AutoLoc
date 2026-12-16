@@ -1,9 +1,11 @@
 package tn.esprit.autolocapi.service;
 
+import tn.esprit.autolocapi.dto.ClientTopReservationsDTO;
 import tn.esprit.autolocapi.dto.ReservationDTO;
 import tn.esprit.autolocapi.dto.ReservationResponseDTO;
 import tn.esprit.autolocapi.dto.ReservationWithContratRequestDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -12,7 +14,8 @@ public interface IReservationService {
     List<ReservationDTO> findAll();
     ReservationDTO update(Long id, ReservationDTO reservationDTO);
     void deleteById(Long id);
-
+    List<ReservationDTO> findByClientAndVehiculeAndDateFinBetween(Long idClient, Long idVehicule, LocalDate debut, LocalDate fin);
+    List<ClientTopReservationsDTO> findTop5ClientsParReservations();
     // --- Services d'affectation ---
 
     /** Affecte un client (trouvé par nom+prénom) à une réservation existante */

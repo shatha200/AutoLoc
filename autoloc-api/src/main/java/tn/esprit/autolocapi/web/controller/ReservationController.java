@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,11 +19,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autolocapi.dto.ClientTopReservationsDTO;
 import tn.esprit.autolocapi.dto.ReservationDTO;
 import tn.esprit.autolocapi.dto.ReservationResponseDTO;
 import tn.esprit.autolocapi.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autolocapi.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -108,6 +111,21 @@ public class ReservationController {
     public ReservationResponseDTO creerReservationEtContratAssocie(
             @Parameter(description = "Données de la réservation et du contrat") @Valid @RequestBody ReservationWithContratRequestDTO requestDTO) {
         return reservationService.creerReservationEtContratAssocie(requestDTO);
+    }
+    @Operation(summary = "A2 - Réservations d'un client pour un véhicule, dateFin entre deux dates (tri dateFin DESC)")
+    @GetMapping("/search")
+    public List<ReservationDTO> search(
+            @RequestParam Long clientId,
+            @RequestParam Long vehiculeId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return reservationService.findByClientAndVehiculeAndDateFinBetween(clientId, vehiculeId, dateDebut, dateFin);
+    }
+
+    @Operation(summary = "B4 - Top 5 clients par nombre de réservations")
+    @GetMapping("/top-clients")
+    public List<ClientTopReservationsDTO> topClients() {
+        return reservationService.findTop5ClientsParReservations();
     }
 }
 
